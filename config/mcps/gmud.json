@@ -1,0 +1,112 @@
+{
+  "id": "gmud",
+  "name": "MCP GMUD",
+  "type": "governance",
+  "color": "#dc2626",
+  "summary": "Especializado em gestao de mudanca, janelas de deploy, impacto e aprovacoes.",
+  "content": "Consolida plano de implantacao, janela de mudanca, rollback, impacto em operacao e matriz de aprovacao.",
+  "tags": [
+    "gmud",
+    "change",
+    "deploy"
+  ],
+  "inputContracts": [
+    "changeScope",
+    "deploymentWindow",
+    "rollbackPlan"
+  ],
+  "outputContracts": [
+    "gmudChecklist",
+    "impactMatrix",
+    "approvalFlow"
+  ],
+  "compatibilityTags": [
+    "approval",
+    "deployment",
+    "governance"
+  ],
+  "mocks": [
+    {
+      "name": "gmudTicket",
+      "request": "changeScope",
+      "response": {
+        "ticketId": "GMUD-2026-001",
+        "window": "Sabado 22:00",
+        "rollback": "blue-green"
+      }
+    }
+  ],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/gmud",
+    "owner": "Governanca de Mudanca",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "generate_gmud_plan",
+      "description": "Monta plano de implantacao, janela e rollback para a mudanca.",
+      "inputSchema": {
+        "changeScope": "string",
+        "deploymentWindow": "string",
+        "rollbackPlan": "string"
+      },
+      "outputSchema": {
+        "gmudChecklist": "array",
+        "impactMatrix": "array",
+        "approvalFlow": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://gmud/change-calendar",
+      "name": "Change Calendar",
+      "description": "Calendario de janelas de deploy e congelamentos.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "gmud_request_prompt",
+      "description": "Prompt para abertura de pre-analise de GMUD.",
+      "arguments": [
+        {
+          "name": "deployment_window",
+          "description": "Janela proposta para implantacao.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Separar planejamento de mudanca de evidencias de aprovacao.",
+      "Garantir rollback e janela como campos obrigatorios."
+    ],
+    "safetyNotes": [
+      "Nao aprovar mudanca sem estrategia de rollback.",
+      "Escalonar conflitos de janela antes da execucao."
+    ],
+    "observability": [
+      "Registrar decisao de aprovacao por etapa.",
+      "Logar dependencia entre squad, GMUD e PR."
+    ],
+    "failureModes": [
+      "Janela invalida bloqueia o plano de mudanca.",
+      "Rollback incompleto aumenta risco operacional."
+    ]
+  },
+  "position": {
+    "x": 1635.71484375,
+    "y": 74.00390625
+  }
+}

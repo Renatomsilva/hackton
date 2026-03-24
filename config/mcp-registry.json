@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "orchestratorId": "orchestrator",
+  "mcps": [
+    "orchestrator",
+    "squad-core",
+    "squad-risk",
+    "squad-data",
+    "gmud",
+    "pull-request"
+  ],
+  "services": [
+    {
+      "id": "orchestrator",
+      "name": "MCP Orquestrador",
+      "endpoint": "http://orchestrator:3001/mcp",
+      "port": 3001
+    },
+    {
+      "id": "squad-core",
+      "name": "MCP Squad Core",
+      "endpoint": "http://mcp-squad-core:3011/mcp",
+      "port": 3011
+    },
+    {
+      "id": "squad-risk",
+      "name": "MCP Squad Risk",
+      "endpoint": "http://mcp-squad-risk:3012/mcp",
+      "port": 3012
+    },
+    {
+      "id": "squad-data",
+      "name": "MCP Squad Data",
+      "endpoint": "http://mcp-squad-data:3013/mcp",
+      "port": 3013
+    },
+    {
+      "id": "gmud",
+      "name": "MCP GMUD",
+      "endpoint": "http://mcp-gmud:3014/mcp",
+      "port": 3014
+    },
+    {
+      "id": "pull-request",
+      "name": "MCP Pull Request",
+      "endpoint": "http://mcp-pull-request:3015/mcp",
+      "port": 3015
+    }
+  ]
+}

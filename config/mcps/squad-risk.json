@@ -1,0 +1,115 @@
+{
+  "id": "squad-risk",
+  "name": "MCP Squad Risk",
+  "type": "squad",
+  "color": "#7c3aed",
+  "summary": "MCP padrao para compliance, seguranca, risco operacional e trilha de auditoria.",
+  "content": "Mantem diretrizes de compliance, validacoes obrigatorias, criterios de observabilidade e requisitos de segregacao de acesso.",
+  "tags": ["squad", "risk", "compliance"],
+  "inputContracts": ["auditRequirements", "securityControls", "changeScope"],
+  "outputContracts": ["riskChecklist", "securityRequirements", "auditTrail"],
+  "compatibilityTags": ["security", "governance", "approval"],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/squad-risk",
+    "owner": "Squad Risk",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "assess_change_risk",
+      "description": "Avalia impacto regulatorio, segregacao de acesso e risco operacional.",
+      "inputSchema": {
+        "changeScope": "string",
+        "securityControls": "array",
+        "auditRequirements": "array"
+      },
+      "outputSchema": {
+        "riskLevel": "string",
+        "requiredApprovals": "array",
+        "controls": "array"
+      }
+    },
+    {
+      "name": "build_audit_trail",
+      "description": "Gera trilha de auditoria e pontos de evidencias minimas.",
+      "inputSchema": {
+        "actors": "array",
+        "events": "array"
+      },
+      "outputSchema": {
+        "auditTrail": "array",
+        "evidenceChecklist": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://squad-risk/security-checklist",
+      "name": "Security Checklist",
+      "description": "Checklist padrao de seguranca e compliance.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "mcp://squad-risk/audit-policy",
+      "name": "Audit Policy",
+      "description": "Politicas de rastreabilidade para mudancas.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "risk_review_prompt",
+      "description": "Prompt orientado para leitura de escopo e risco.",
+      "arguments": [
+        {
+          "name": "change_scope",
+          "description": "Escopo resumido da mudanca.",
+          "required": true
+        },
+        {
+          "name": "critical_assets",
+          "description": "Ativos criticos impactados.",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Explicitar risco, evidencias e aprovacoes como saidas separadas.",
+      "Nao misturar checklist regulatorio com evidencias tecnicas sem rastreabilidade."
+    ],
+    "safetyNotes": [
+      "Toda recomendacao de risco deve informar premissas.",
+      "Nao aprovar mudancas sem controles minimos definidos."
+    ],
+    "observability": [
+      "Logar matriz de aprovacao e gaps por execucao.",
+      "Gerar eventos de auditoria para decisoes de risco."
+    ],
+    "failureModes": [
+      "Escopo vago produz classificacao de risco imprecisa.",
+      "Ausencia de controles pode bloquear o refinamento."
+    ]
+  },
+  "mocks": [
+    {
+      "name": "riskAssessment",
+      "request": "changeScope",
+      "response": {
+        "riskLevel": "medium",
+        "requiredApprovals": ["Seguranca", "Gestao de Mudanca"]
+      }
+    }
+  ],
+  "position": { "x": 660, "y": 70 }
+}

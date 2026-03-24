@@ -1,0 +1,115 @@
+{
+  "id": "squad-data",
+  "name": "MCP Squad Data",
+  "type": "squad",
+  "color": "#059669",
+  "summary": "MCP padrao para integrações, eventos, contratos de dados e qualidade de informacao.",
+  "content": "Documenta schemas, contratos de API, eventos, dependencias de dados e necessidades de mascaramento.",
+  "tags": ["squad", "data", "integration"],
+  "inputContracts": ["schemas", "events", "apiContracts"],
+  "outputContracts": ["mappingRules", "integrationChecklist", "dataQualityRules"],
+  "compatibilityTags": ["api", "events", "data"],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/squad-data",
+    "owner": "Squad Data",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "validate_contract_compatibility",
+      "description": "Compara contratos de API, eventos e esquemas para apontar compatibilidade.",
+      "inputSchema": {
+        "schemas": "array",
+        "events": "array",
+        "apiContracts": "array"
+      },
+      "outputSchema": {
+        "compatibilityReport": "object",
+        "mappingRules": "array"
+      }
+    },
+    {
+      "name": "build_integration_checklist",
+      "description": "Gera checklist de integracao, mascaramento e qualidade de dados.",
+      "inputSchema": {
+        "producers": "array",
+        "consumers": "array"
+      },
+      "outputSchema": {
+        "integrationChecklist": "array",
+        "dataQualityRules": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://squad-data/schema-catalog",
+      "name": "Schema Catalog",
+      "description": "Catalogo de schemas e convencoes de payload.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "mcp://squad-data/event-taxonomy",
+      "name": "Event Taxonomy",
+      "description": "Taxonomia de eventos e contratos assincronos.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "integration_review_prompt",
+      "description": "Prompt base para refinamento de contratos e integracoes.",
+      "arguments": [
+        {
+          "name": "producer_system",
+          "description": "Sistema produtor.",
+          "required": true
+        },
+        {
+          "name": "consumer_system",
+          "description": "Sistema consumidor.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Definir contratos de entrada e saida de forma versionada.",
+      "Separar verificacao de compatibilidade de geracao de checklist operacional."
+    ],
+    "safetyNotes": [
+      "Nao mascarar campos sensiveis implicitamente; explicitar regra.",
+      "Nao assumir backward compatibility sem evidencias."
+    ],
+    "observability": [
+      "Registrar contrato produtor-consumidor analisado.",
+      "Emitir divergencias de schema e evento em logs estruturados."
+    ],
+    "failureModes": [
+      "Schemas ausentes impedem validacao de compatibilidade.",
+      "Eventos sem ownership podem gerar integracao ambigua."
+    ]
+  },
+  "mocks": [
+    {
+      "name": "dataContract",
+      "request": "apiContracts",
+      "response": {
+        "provider": "customer-api",
+        "consumer": "journey-engine",
+        "status": "mocked"
+      }
+    }
+  ],
+  "position": { "x": 950, "y": 70 }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "pull-request",
+  "name": "MCP Pull Request",
+  "type": "delivery",
+  "color": "#d97706",
+  "summary": "Especializado em padrao de PR, checklist tecnico, riscos de merge e estrategia de testes.",
+  "content": "Mantem template de PR, criterios de review, impacto por modulo, estrategia de testes e risco de deploy.",
+  "tags": [
+    "pr",
+    "review",
+    "delivery"
+  ],
+  "inputContracts": [
+    "changedModules",
+    "testEvidence",
+    "rolloutStrategy"
+  ],
+  "outputContracts": [
+    "prChecklist",
+    "reviewFocus",
+    "releaseNotes"
+  ],
+  "compatibilityTags": [
+    "review",
+    "deployment",
+    "quality"
+  ],
+  "mocks": [
+    {
+      "name": "pullRequestTemplate",
+      "request": "changedModules",
+      "response": {
+        "title": "feat: integrar squads e GMUD no pre-refinamento",
+        "checklist": [
+          "Testes executados",
+          "Impacto mapeado",
+          "Plano de rollback"
+        ]
+      }
+    }
+  ],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/pull-request",
+    "owner": "Engineering Productivity",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "build_pr_packet",
+      "description": "Gera pacote de PR com checklist, foco de revisao e notas de release.",
+      "inputSchema": {
+        "changedModules": "array",
+        "testEvidence": "array",
+        "rolloutStrategy": "string"
+      },
+      "outputSchema": {
+        "prChecklist": "array",
+        "reviewFocus": "array",
+        "releaseNotes": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://pull-request/template",
+      "name": "PR Template",
+      "description": "Template de PR com secoes obrigatorias.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "pr_review_prompt",
+      "description": "Prompt para gerar foco de revisao baseado nas mudancas.",
+      "arguments": [
+        {
+          "name": "modules",
+          "description": "Modulos impactados.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Saidas do MCP devem ser reutilizaveis na descricao do PR e no review.",
+      "Checklist de PR deve ser objetivo e auditavel."
+    ],
+    "safetyNotes": [
+      "Nao marcar testes como executados sem evidencia.",
+      "Destacar risco de merge quando houver mudanca transversal."
+    ],
+    "observability": [
+      "Registrar modulos alterados e foco de revisao gerado.",
+      "Emitir status de readiness para deploy."
+    ],
+    "failureModes": [
+      "Mudancas sem evidencias geram PR incompleto.",
+      "Ausencia de rollout strategy reduz confianca da liberacao."
+    ]
+  },
+  "position": {
+    "x": 1260.3828125,
+    "y": 37.16796875
+  }
+}

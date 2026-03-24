@@ -1,0 +1,24 @@
+{
+  "name": "itau-hackton-mcp",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/mcp-common",
+    "apps/api",
+    "apps/mcp-squad-core",
+    "apps/mcp-squad-risk",
+    "apps/mcp-squad-data",
+    "apps/mcp-gmud",
+    "apps/mcp-pull-request",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @hackton/mcp-common && npm run build -w @hackton/orchestrator && npm run build -w @hackton/mcp-squad-core && npm run build -w @hackton/mcp-squad-risk && npm run build -w @hackton/mcp-squad-data && npm run build -w @hackton/mcp-gmud && npm run build -w @hackton/mcp-pull-request && npm run build -w @hackton/web",
+    "dev": "npm run dev -w @hackton/orchestrator",
+    "dev:web": "npm run dev -w @hackton/web",
+    "start": "npm run start -w @hackton/orchestrator"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1"
+  }
+}

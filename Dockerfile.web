@@ -1,0 +1,32 @@
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json* ./
+COPY packages/mcp-common/package.json packages/mcp-common/package.json
+COPY apps/api/package.json apps/api/package.json
+COPY apps/mcp-squad-core/package.json apps/mcp-squad-core/package.json
+COPY apps/mcp-squad-risk/package.json apps/mcp-squad-risk/package.json
+COPY apps/mcp-squad-data/package.json apps/mcp-squad-data/package.json
+COPY apps/mcp-gmud/package.json apps/mcp-gmud/package.json
+COPY apps/mcp-pull-request/package.json apps/mcp-pull-request/package.json
+COPY apps/web/package.json apps/web/package.json
+RUN npm ci
+
+FROM node:22-alpine AS build
+ARG VITE_API_BASE_URL=http://localhost:3001/api
+WORKDIR /app
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/web ./apps/web
+RUN npm run build -w @hackton/web
+
+FROM node:22-alpine AS runtime
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app/apps/web/dist ./dist
+RUN npm install -g serve@14.2.4 && addgroup -S nodejs && adduser -S appuser -G nodejs
+USER appuser
+EXPOSE 3000
+CMD ["serve", "-s", "dist", "-l", "3000"]

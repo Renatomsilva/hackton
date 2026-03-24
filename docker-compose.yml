@@ -1,0 +1,144 @@
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/orchestrator"
+    container_name: hackton-mcp-orchestrator
+    environment:
+      PORT: 3001
+      MCP_CONFIG_DIR: /app/config
+      CORS_ORIGIN: http://localhost:3000
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-squad-core:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/mcp-squad-core"
+    container_name: hackton-mcp-squad-core
+    environment:
+      PORT: 3011
+      MCP_CONFIG_DIR: /app/config
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3011:3011"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3011/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-squad-risk:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/mcp-squad-risk"
+    container_name: hackton-mcp-squad-risk
+    environment:
+      PORT: 3012
+      MCP_CONFIG_DIR: /app/config
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3012:3012"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3012/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-squad-data:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/mcp-squad-data"
+    container_name: hackton-mcp-squad-data
+    environment:
+      PORT: 3013
+      MCP_CONFIG_DIR: /app/config
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3013:3013"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3013/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-gmud:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/mcp-gmud"
+    container_name: hackton-mcp-gmud
+    environment:
+      PORT: 3014
+      MCP_CONFIG_DIR: /app/config
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3014:3014"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3014/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mcp-pull-request:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        APP_WORKSPACE: "@hackton/mcp-pull-request"
+    container_name: hackton-mcp-pull-request
+    environment:
+      PORT: 3015
+      MCP_CONFIG_DIR: /app/config
+    volumes:
+      - ./config:/app/config
+    ports:
+      - "3015:3015"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3015/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        VITE_API_BASE_URL: http://localhost:3001/api
+    container_name: hackton-mcp-web
+    depends_on:
+      orchestrator:
+        condition: service_healthy
+      mcp-squad-core:
+        condition: service_healthy
+      mcp-squad-risk:
+        condition: service_healthy
+      mcp-squad-data:
+        condition: service_healthy
+      mcp-gmud:
+        condition: service_healthy
+      mcp-pull-request:
+        condition: service_healthy
+    ports:
+      - "3000:3000"

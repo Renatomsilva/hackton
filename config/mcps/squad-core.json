@@ -1,0 +1,117 @@
+{
+  "id": "squad-core",
+  "name": "MCP Squad Core",
+  "type": "squad",
+  "color": "#2563eb",
+  "summary": "MCP padrao para squads com foco em backlog, regras de negocio e arquitetura funcional.",
+  "content": "Concentra a visao funcional do squad, dependencias principais, backlog inicial, criterios de aceite e restricoes arquiteturais.",
+  "tags": ["squad", "core", "business"],
+  "inputContracts": ["featureBrief", "businessRules", "dependencies"],
+  "outputContracts": ["acceptanceCriteria", "businessFlow", "architectureNotes"],
+  "compatibilityTags": ["business", "api", "events"],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/squad-core",
+    "owner": "Squad Core",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "build_backlog_draft",
+      "description": "Gera backlog inicial, epicos e historias a partir do briefing funcional.",
+      "inputSchema": {
+        "featureBrief": "string",
+        "businessRules": "string[]",
+        "dependencies": "string[]"
+      },
+      "outputSchema": {
+        "epics": "array",
+        "stories": "array",
+        "risks": "array"
+      }
+    },
+    {
+      "name": "map_acceptance_criteria",
+      "description": "Traduz regras de negocio em criterios de aceite padronizados.",
+      "inputSchema": {
+        "businessFlow": "string",
+        "constraints": "string[]"
+      },
+      "outputSchema": {
+        "acceptanceCriteria": "array",
+        "traceability": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://squad-core/backlog-template",
+      "name": "Backlog Template",
+      "description": "Template padrao de epico, historia e criterio de aceite.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "mcp://squad-core/business-glossary",
+      "name": "Business Glossary",
+      "description": "Glossario funcional usado pelo squad para refinamentos.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "pre_refinement_brief",
+      "description": "Prompt base para gerar pre-refinamento funcional.",
+      "arguments": [
+        {
+          "name": "feature_name",
+          "description": "Nome da funcionalidade.",
+          "required": true
+        },
+        {
+          "name": "business_context",
+          "description": "Contexto do problema de negocio.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Manter ferramentas com responsabilidade unica e contratos explicitos.",
+      "Retornar estruturas deterministicamente nomeadas para facilitar orquestracao.",
+      "Separar recursos estaticos de ferramentas transacionais."
+    ],
+    "safetyNotes": [
+      "Nao inferir regras de negocio sem fonte informada.",
+      "Sinalizar dependencias externas ausentes antes de gerar backlog."
+    ],
+    "observability": [
+      "Registrar entrada resumida e saida por ferramenta.",
+      "Emitir correlation id por execucao de pre-refinamento."
+    ],
+    "failureModes": [
+      "Briefing incompleto gera backlog parcial.",
+      "Dependencias nao mapeadas reduzem a qualidade dos criterios de aceite."
+    ]
+  },
+  "mocks": [
+    {
+      "name": "backlogDraft",
+      "request": "featureBrief",
+      "response": {
+        "epics": 2,
+        "stories": 6,
+        "risks": ["Dependencia com GMUD", "Ajuste de contratos de API"]
+      }
+    }
+  ],
+  "position": { "x": 370, "y": 70 }
+}

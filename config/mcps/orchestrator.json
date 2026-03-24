@@ -1,0 +1,94 @@
+{
+  "id": "orchestrator",
+  "name": "MCP Orquestrador",
+  "type": "orchestrator",
+  "color": "#ef6c39",
+  "summary": "Responsavel por registrar MCPs, consolidar leituras e orquestrar o pre-refinamento.",
+  "content": "Centraliza todas as chamadas da aplicacao. Le o registro JSON, carrega os MCPs citados no prompt, verifica compatibilidade e produz o pacote consolidado para o refinamento manual.",
+  "tags": ["registry", "pre-refinement", "compatibility"],
+  "inputContracts": ["registryJson", "prompt", "selectedMcpIds"],
+  "outputContracts": ["compatibilityReport", "interactionPlan", "manualRefinementBundle"],
+  "compatibilityTags": ["registry", "planning", "governance"],
+  "server": {
+    "protocolVersion": "2025-06-18",
+    "transport": "streamable-http",
+    "endpoint": "/mcp/orchestrator",
+    "owner": "Architecture Guild",
+    "version": "1.0.0",
+    "auth": "mock-oauth2"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true,
+    "logging": true
+  },
+  "tools": [
+    {
+      "name": "run_pre_refinement",
+      "description": "Seleciona MCPs, analisa compatibilidade e gera bundle consolidado.",
+      "inputSchema": {
+        "prompt": "string",
+        "selectedMcpIds": "array"
+      },
+      "outputSchema": {
+        "recognizedMcps": "array",
+        "compatibilityReport": "object",
+        "interactionPlan": "array",
+        "manualRefinementBundle": "array"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "mcp://orchestrator/registry",
+      "name": "Registry",
+      "description": "Registro oficial de MCPs disponiveis no ambiente.",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "orchestration_prompt",
+      "description": "Prompt base para orquestrar o pre-refinamento.",
+      "arguments": [
+        {
+          "name": "user_goal",
+          "description": "Objetivo do refinamento.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "bestPractices": {
+    "instructions": [
+      "Orquestrar sem acoplar regras internas de um MCP especifico.",
+      "Normalizar saidas dos MCPs para bundle consolidado."
+    ],
+    "safetyNotes": [
+      "Nao omitir conflitos de compatibilidade no relatorio.",
+      "Explicitar MCPs reconhecidos automaticamente."
+    ],
+    "observability": [
+      "Emitir logs por etapa da orquestracao.",
+      "Persistir score e gaps de compatibilidade."
+    ],
+    "failureModes": [
+      "MCP ausente no registry invalida a orquestracao.",
+      "Contratos incompativeis reduzem qualidade do bundle."
+    ]
+  },
+  "mocks": [
+    {
+      "name": "registryLoad",
+      "request": "GET /api/mcps",
+      "response": "Lista todos os MCPs e seus mocks."
+    },
+    {
+      "name": "preRefinement",
+      "request": "POST /api/pre-refinement",
+      "response": "Retorna analise, conflitos e recomendacoes."
+    }
+  ],
+  "position": { "x": 80, "y": 70 }
+}
